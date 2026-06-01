@@ -1,0 +1,37 @@
+# 校园智能服务机器人配置
+# ================================
+
+# 唤醒配置
+wakeup:
+  word: "耀武耀武"
+  face_auto_wake: true          # 检测到人脸自动唤醒
+  wake_interval: 8.0            # 最小唤醒间隔（秒）
+
+# 对话配置
+dialogue:
+  listen_timeout: 10.0          # 唤醒后等待语音的超时（秒）
+  followup_timeout: 8.0         # 回复后等待跟进问题的超时（秒）
+  max_turns: 5                  # 单次对话最大轮数
+
+# ROS 话题映射
+topics:
+  voice_wakeup: "/voiceWakeup"
+  voice_words: "/voiceWords"
+  gpt_input: "/gpt_in"
+  face_detected: "/face_detected"
+  face_label: "/face_label"
+  voice_command: "/voice_command"
+  robot_state: "/robot_state"
+
+# 技能配置（本地预处理，不需要调大模型）
+skills:
+  local_keywords:
+    attendance: ["打卡", "考勤", "签到"]
+    schedule: ["课表", "课程", "上课"]
+    grade: ["成绩", "分数", "绩点"]
+    todo: ["待办", "作业", "截止"]
+    shuttle: ["班车", "校车", "交通"]
+    scenic: ["景点", "游玩", "附近"]
+    activity: ["活动", "讲座", "比赛"]
+    time_query: ["几点", "日期", "星期", "时间"]
+    leave: ["请假"]

@@ -1,0 +1,31 @@
+<launch>
+    <!-- 1. 启动 Astra 相机驱动（包含其内部的 node） -->
+    <include file="$(find astra_camera)/launch/astra.launch">
+        <!-- 若需要重映射话题等，可在此添加 arg -->
+    </include>
+
+    <!-- 2. 启动人脸识别节点，设置 respawn -->
+    <node pkg="opencv_apps" type="face_recognition" name="face_recognition"
+          respawn="true" respawn_delay="2">
+        <remap from="image" to="/camera/color/image_raw"/>
+    </node>
+
+    <!-- 3. 启动语音识别节点（iat_publish） -->
+    <node pkg="jupiterobot2_voice_xf" type="iat_publish" name="iat_publish"
+          respawn="true" respawn_delay="2"/>
+
+    <!-- 4. 启动语音合成节点（tts_subscribe） -->
+    <node pkg="jupiterobot2_voice_xf" type="tts_subscribe" name="tts_subscribe"
+          respawn="true" respawn_delay="2"/>
+
+    <!-- 5. 启动 AI 对话节点（qwen.launch） -->
+    <include file="$(find rfa_gpt)/launch/qwen.launch">
+        <!-- 若有参数可在此传递 -->
+    </include>
+
+    <!-- 6. 发送一次语音唤醒消息（“耀武耀武”），使用延时确保其他节点已经准备好 -->
+    <node pkg="rostopic" type="rostopic" name="wakeup_publisher"
+          args="pub -1 /voiceWakeup std_msgs/String 'data: 耀武耀武'"
+          launch-prefix="bash -c 'sleep 5; $0 $@'"/>
+    <!-- 注意：此节点只执行一次就会退出，若希望每次唤醒后重新触发，可改为循环发布脚本 -->
+</launch>

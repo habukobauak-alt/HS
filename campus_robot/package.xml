@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>campus_robot</name>
+  <version>1.0.0</version>
+  <description>校园智能服务机器人 - 统一编排节点，整合语音、视觉、大模型</description>
+  <maintainer email="user@example.com">user</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+
+  <exec_depend>jupiterobot2_voice_xf</exec_depend>
+  <exec_depend>rfa_gpt</exec_depend>
+  <exec_depend>opencv_apps</exec_depend>
+  <exec_depend>astra_camera</exec_depend>
+
+  <export>
+  </export>
+</package>

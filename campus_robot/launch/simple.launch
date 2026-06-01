@@ -1,0 +1,24 @@
+<launch>
+  <!-- ============================================================ -->
+  <!--  简易启动 - 无需 RobotBrain                                  -->
+  <!--                                                              -->
+  <!--  用法:                                                       -->
+  <!--    roslaunch campus_robot simple.launch                       -->
+  <!--    rostopic pub -1 /voiceWakeup std_msgs/String "data: '...'" -->
+  <!-- ============================================================ -->
+
+  <include file="$(find astra_camera)/launch/astra.launch"/>
+
+  <include file="$(find opencv_apps)/launch/face_recognition.launch">
+    <arg name="image" value="/camera/color/image_raw"/>
+    <arg name="launch_trainer" value="true"/>
+    <arg name="debug_view" value="true"/>
+  </include>
+
+  <node name="iat_publish" pkg="jupiterobot2_voice_xf" type="iat_publish" output="screen"/>
+
+  <node name="tts_subscribe" pkg="jupiterobot2_voice_xf" type="tts_subscribe" output="screen"/>
+
+  <include file="$(find rfa_gpt)/launch/qwen.launch"/>
+
+</launch>
